@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    turbopackPluginRuntimeStrategy:
+      process.platform === "linux" ? "forceWorkerThreads" : "workerThreads",
   },
   cacheComponents: true,
   partialPrefetching: true,
