@@ -5,8 +5,18 @@ import type { LegalDocument } from "../types";
 export const refundPolicy: LegalDocument = {
   title: "Refund Policy",
   description: "When and how you can get your money back.",
-  updated: "23 September 2026",
-  summary: <>Cancel before we start and you get a full refund. After work starts, you pay for what has been done. Defects are fixed free for 30 days after delivery.</>,
+  updated: "29 December 2026",
+  summary: (
+    <>
+      Cancel before we start and you get a full refund. After work starts, you pay for what has been done. Defects are fixed free for 30 days after delivery.
+      <br />
+      <br />
+      <strong>When to request a refund:</strong> within 7 days of paying, if we have not started work. After work has started, any time before delivery, for the unused part of your payment. Within 30 days after delivery, if we cannot fix a major defect.
+      <br />
+      <br />
+      <strong>When you receive it:</strong> within 7 to 14 business days after we approve your request. We reply to requests within 3 business days.
+    </>
+  ),
   sections: [
     {
       id: "before",

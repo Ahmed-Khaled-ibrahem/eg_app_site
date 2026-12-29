@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { BookingCalendar } from "@/components/booking-calendar";
 import { ContactForm } from "@/components/contact-form";
 import { Counter } from "@/components/counter";
@@ -8,7 +9,7 @@ import { Reviews } from "@/components/reviews";
 import { ServiceIcon } from "@/components/service-icon";
 import type { Dictionary } from "@/content/en";
 import { DICTIONARIES } from "@/content/i18n";
-import type { Locale } from "@/content/locale";
+import { localePath, type Locale } from "@/content/locale";
 import { BOOKING_LINK, CONTACT, SITE, TECH } from "@/content/site";
 
 const JSON_LD = {
@@ -32,7 +33,7 @@ export function Home({ locale }: { locale: Locale }) {
       <Stats t={t} />
       <Services t={t} />
       <Tech t={t} />
-      <Pricing t={t} />
+      <Pricing t={t} locale={locale} />
       <Reviews t={t.reviews} />
       <Faq faq={t.faq} />
       <Meeting t={t} />
@@ -157,7 +158,7 @@ function Tech({ t }: Props) {
   );
 }
 
-function Pricing({ t }: Props) {
+function Pricing({ t, locale }: Props & { locale: Locale }) {
   return (
     <section id="pricing" className="bg-mist py-16 md:py-20">
       <div className="shell">
@@ -167,7 +168,7 @@ function Pricing({ t }: Props) {
         </p>
         <div className="mt-12 grid items-center gap-7 lg:grid-cols-3">
           {t.pricing.items.map((pack) => (
-            <PackageCard key={pack.name} pack={pack} t={t} />
+            <PackageCard key={pack.name} pack={pack} t={t} locale={locale} />
           ))}
         </div>
       </div>
@@ -175,7 +176,7 @@ function Pricing({ t }: Props) {
   );
 }
 
-function PackageCard({ pack, t }: Props & { pack: Dictionary["pricing"]["items"][number] }) {
+function PackageCard({ pack, t, locale }: Props & { locale: Locale; pack: Dictionary["pricing"]["items"][number] }) {
   const { popular } = pack;
   return (
     <article
@@ -216,6 +217,20 @@ function PackageCard({ pack, t }: Props & { pack: Dictionary["pricing"]["items"]
         >
           {pack.coverage}
         </p>
+      </div>
+      <div className="mt-7 grid gap-3 text-center font-heading font-semibold">
+        <Link
+          href={localePath(locale, `/checkout/${pack.id}`)}
+          className={`px-5 py-3.5 ${popular ? "bg-sun text-ink hover:bg-white" : "bg-brand text-white hover:bg-brand-dark"}`}
+        >
+          {t.checkout.depositButton}
+        </Link>
+        <a
+          href="#meeting"
+          className={`border px-5 py-3.5 ${popular ? "border-white/60 text-white hover:bg-white/10" : "border-brand text-brand hover:bg-mist"}`}
+        >
+          {t.checkout.meetingFirst}
+        </a>
       </div>
     </article>
   );

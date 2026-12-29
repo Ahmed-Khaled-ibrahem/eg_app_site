@@ -1,3 +1,4 @@
+import type { PackageId } from "@/lib/packages";
 import type { ServiceIcon } from "./site";
 
 export const en = {
@@ -25,6 +26,7 @@ export const en = {
       { path: "/refund", label: "Refund Policy" },
       { path: "/terms", label: "Terms & Conditions" },
       { path: "/privacy-policy", label: "Privacy Policy" },
+      { path: "/contact", label: "Contact Us" },
     ],
   },
   hero: {
@@ -83,6 +85,7 @@ export const en = {
     original: "Original price",
     items: [
       {
+        id: "starter" as PackageId,
         name: "Starter",
         price: "14K EGP",
         was: "20K EGP",
@@ -93,6 +96,7 @@ export const en = {
         popular: false,
       },
       {
+        id: "professional" as PackageId,
         name: "Professional",
         price: "35K EGP",
         was: "50K EGP",
@@ -103,6 +107,7 @@ export const en = {
         popular: true,
       },
       {
+        id: "business" as PackageId,
         name: "Business",
         price: "110K EGP",
         was: "150K EGP",
@@ -165,6 +170,62 @@ export const en = {
     title: "Would you like to start a project with us?",
     text: "Let’s discuss your ideas and how we can bring them to life. Choose a convenient time and schedule an online meeting with our team to get started.",
   },
+  checkout: {
+    title: "Pay your deposit",
+    resultTitle: "Payment result",
+    text: "Enter your details, then pay on Paymob’s secure page. We never see your full card number.",
+    currency: "EGP",
+    depositButton: "Pay 50% deposit",
+    meetingFirst: "Book a meeting first",
+    first: "First name",
+    last: "Last name",
+    email: "Email",
+    phone: "Phone",
+    pay: "Pay",
+    redirecting: "Opening the payment page…",
+    total: "Package price",
+    later: "Balance to pay later",
+    now: "Deposit to pay now",
+    excluded:
+      "Domains, hosting, app store fees, hardware components and applicable taxes are not included.",
+    agree: "By paying, you agree to our",
+    terms: "Terms & Conditions",
+    and: "and",
+    refund: "Refund Policy",
+    errors: {
+      required: "Please fill in all fields.",
+      email: "Please enter a valid email address.",
+      phone: "Please enter a valid phone number.",
+      unavailable: "The payment page could not be opened and you have not been charged. Please email us at",
+    },
+    /** Shown until the Paymob keys are set. */
+    soon: {
+      title: "Online payment is coming soon.",
+      text: "To start your project now, please book a meeting with us.",
+    },
+    checking: "Checking your payment…",
+    reference: "Payment number",
+    book: "Book a meeting",
+    retry: "Try again",
+    results: {
+      paid: {
+        title: "Payment received. Thank you!",
+        text: "Your deposit is paid. Keep the payment number below, then book a meeting so we can plan your project.",
+      },
+      pending: {
+        title: "Your payment is being processed",
+        text: "This can take a few minutes. Please do not pay again. Email us the payment number below if you have any questions.",
+      },
+      failed: {
+        title: "The payment did not go through",
+        text: "You can try again or use another card or wallet. If money left your account, email us the payment number below.",
+      },
+      unverified: {
+        title: "We can’t confirm this payment here",
+        text: "If you have already paid, please do not pay again. Email us and we will check it for you.",
+      },
+    },
+  },
   booking: {
     loading: "Loading the calendar…",
     alternative: "Can’t find a suitable time, or is the calendar not loading? Email us at",
@@ -193,10 +254,13 @@ export const en = {
   },
   contact: {
     title: "Get In Touch",
+    pageTitle: "Contact Us",
+    pageText: "Questions about a project, a payment or a refund? Email or call us, or book a meeting.",
+    book: "Book a meeting",
     email: "Email",
     phone: "Phone",
     addressLabel: "Address",
-    address: "46 Saeed-elgendy – BabSharq – Alexandria",
+    address: "46 Saeed-elgendy – BabSharq – Alexandria – Egypt",
   },
   copyright: "© 2026 egApp. All rights reserved.",
   legal: {

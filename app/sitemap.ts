@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { localePath, type Locale } from "@/content/locale";
 import { SITE } from "@/content/site";
 
-const PATHS = ["/", "/privacy-policy", "/refund", "/terms"];
+const PATHS = ["/", "/privacy-policy", "/refund", "/terms", "/contact"];
 const LOCALES: Locale[] = ["en", "ar"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
